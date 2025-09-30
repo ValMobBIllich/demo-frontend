@@ -1,0 +1,41 @@
+.micIcon {
+    display: block;
+    margin: 0 auto;
+    background-color: #00CDCD;
+    border-radius: 50%;
+    width: 50px;
+    aspect-ratio: 1/1;
+    position: relative;
+    z-index: 2;
+    padding: 5px;
+    border: 12px solid #252929;
+    box-sizing: content-box;
+
+    &.connected {
+        background-color: #6DE05A;
+
+        &:after {
+            background-color: rgba(0, 215, 255, 0.2);
+        }
+    }
+
+    svg {
+        width: 39px;
+        height: 39px;
+    }
+}
+
+
+
+/* styles.css */
+@keyframes vibrate {
+    0% { transform: translate(0); }
+    20% { transform: translate(-2px, 2px); }
+    40% { transform: translate(-2px, -2px); }
+    60% { transform: translate(2px, 2px); }
+    80% { transform: translate(2px, -2px); }
+    100% { transform: translate(0); }
+}
+.vibrate {
+    animation: vibrate 0.2s linear;
+}

@@ -1,0 +1,367 @@
+.device-frame {
+    @media (width >= 500px) {
+        background: #010101;
+        border: 3px solid #1b1721;
+        border-radius: 68px;
+        box-shadow:
+            -3px 4px 20px rgba(0, 0, 0, 0.15),
+            inset 0 0 4px 2px #c0b7cd,
+            inset 0 0 0 6px #342c3f;
+        padding: 19px;
+        position: relative;
+        aspect-ratio: 428/868;
+        width: 320px;
+        margin: 20px auto 0;
+    }
+}
+
+.device-header {
+    position: absolute;
+    top: 22px;
+    left: 50%;
+    transform: translate(-50%, 0);
+    width: 82%;
+    z-index: 3;
+    height: 68px;
+
+    @media (width < 500px) {
+        height: 3rem;
+    }
+
+    img {
+        width: 100%;
+
+        @media (width < 500px) {
+            display: none;
+        }
+    }
+
+    label {
+        position: absolute;
+        left: 50%;
+        transform: translate(-50%, 0);
+        color: white;
+        bottom: 5px;
+        font-weight: bold;
+    }
+
+    &:before {
+        content: "";
+        background: #010101;
+        border-radius: 20px;
+        position: absolute;
+        top: -2px;
+        left: 50%;
+        transform: translate(-50%, 0);
+        width: 30%;
+        aspect-ratio: 120/35;
+        z-index: 3;
+    }
+}
+
+@media (width < 500px) {
+    .device-header:before {
+        display: none;
+    }
+}
+
+.device-content {
+    position: relative;
+    margin-top: 70px;
+    color: #fff;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    min-height: 575px;
+    justify-content: space-around;
+    box-sizing: border-box;
+
+    @media (width < 500px) {
+        margin-top: 3rem;
+        padding: 10px;
+        min-height: max(575px, calc(100dvh - 2rem));
+    }
+
+    img {
+        max-width: 100%;
+    }
+
+    .car {
+        .number {
+            position: absolute;
+            background-color: #1d2121;
+            border-radius: 8px;
+            top: 5px;
+            right: 5px;
+            padding: 4px 8px;
+            font-size: 14px;
+        }
+    }
+
+    .controls {
+        margin-top: -2.5rem;
+        min-height: 145px;
+    }
+
+    .notification-wrapper {
+    }
+
+    .notification-top {
+        margin-top: 1rem;
+        padding: 8px 1rem;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 5px;
+        background-color: #1d2121;
+        border-radius: 1rem 1rem 0 0;
+        border-bottom: solid 2px #000;
+        font-size: 0.9rem;
+
+        label {
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        svg {
+            flex-shrink: 0;
+        }
+
+        div {
+            display: flex;
+            white-space: nowrap;
+            overflow: hidden;
+            width: -webkit-fill-available;
+            justify-content: space-between;
+        }
+
+        span {
+            color: #c98218;
+            display: inline-block;
+        }
+
+        & + .notification-body {
+            border-radius: 0 0 1rem 1rem;
+            margin-top: 0;
+            min-height: 235px;
+        }
+    }
+
+    .notification-body {
+        padding: 8px 1rem;
+        background-color: #1d2121;
+        border-radius: 1rem;
+        min-height: 180px;
+        box-sizing: border-box;
+        margin-top: 1rem;
+    }
+
+    &.active,
+    &.details {
+        justify-content: start;
+
+        .car,
+        .controls {
+            display: none;
+        }
+
+        .notification-top {
+            margin-top: 0;
+        }
+
+        .notification-body {
+            display: flex;
+            flex-grow: 1;
+        }
+
+        .notification-wrapper {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            flex: 1;
+        }
+    }
+
+    &.simple {
+        background-image: url("/ai-show-case/mobile/iphone-menu.webp");
+        background-repeat: no-repeat;
+        background-size: 100% auto;
+        background-position: 50% 100%;
+        padding-bottom: 4rem;
+    }
+}
+
+.notification-title {
+    text-align: left;
+}
+
+.notification-content {
+    text-align: center;
+}
+
+.notification-details {
+    text-align: left;
+    overflow: scroll;
+}
+
+.group {
+    margin-bottom: 1rem;
+}
+
+.messages {
+    width: 100%;
+
+    img {
+        width: 72px;
+        height: 72px;
+        display: block;
+        margin: 0.5rem auto 0.5rem;
+    }
+
+    button {
+        width: 90%;
+        background-color: #003a9d;
+        color: white;
+        margin: 0.5rem auto;
+        display: block;
+    }
+
+    small {
+        display: block;
+    }
+
+    .wrapper {
+        width: 100%;
+    }
+}
+
+/*Used for 11labs widget*/
+
+.chat {
+    bottom: calc(100vh - 750px);
+    top: 105px;
+    margin: 0 auto;
+    max-width: 390px;
+    border-radius: 8px;
+}
+
+/*Used for our chat Container*/
+
+.chatContainer {
+    width: 100%;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    min-height: 100px;
+
+    .chatBox {
+        overflow-y: auto;
+        padding: 10px 0;
+        flex: 1;
+        --message-font-size: 1rem;
+        max-height: min(500px, calc(100dvh - 100px));
+    }
+}
+
+.message {
+    padding: 6px 10px;
+    border-radius: 6px;
+    margin: 5px 0;
+    max-width: 80%;
+    word-break: break-word;
+    overflow: hidden;
+}
+
+.userMsg {
+    background: #d1e7dd50;
+    margin-left: auto;
+}
+
+.agentMsg {
+    background: #e2e3e550;
+    margin-right: auto;
+}
+
+.inputArea {
+    display: flex;
+    background: #e2e3e550;
+    border-radius: 4px;
+}
+
+.chatInput {
+    flex: 1;
+    padding: 10px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+    background: transparent;
+    color: white;
+
+    &::placeholder {
+        color: #ccc;
+    }
+}
+
+.sendButton {
+    border: none;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+    padding: 3px 10px;
+
+    svg {
+        fill: #00cdcd;
+        width: 36px;
+        height: 30px;
+        transform: rotate(45deg);
+    }
+
+    &:hover {
+        background: transparent;
+
+        svg {
+            fill: #fff;
+        }
+    }
+}
+
+.stopButton,
+.closeChat {
+    padding: 10px 15px;
+    border: none;
+    background: #dc3545;
+    color: #fff;
+    cursor: pointer;
+    margin-top: 10px;
+    display: block;
+
+    &:hover {
+        background: #bb2d3b;
+    }
+}
+
+.closeChat {
+    background-color: #00cdcd;
+}
+
+.startButton {
+    background-color: #00cdcd;
+    border-radius: 50%;
+    padding: 14px;
+    margin: 0 auto;
+    border: 12px solid #252929;
+    aspect-ratio: 1 / 1;
+
+    svg {
+        width: 36px;
+        aspect-ratio: 1 / 1;
+    }
+}
+
+.detailsButton {
+    width: 90%;
+    background-color: #003a9d;
+    color: white;
+    margin: 0.5rem auto;
+    display: block;
+}

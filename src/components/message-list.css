@@ -1,0 +1,67 @@
+.message-list-wrapper{
+    overflow-y: auto;
+    transform: rotate(180deg);
+    direction: rtl;
+    text-align: left;
+    scroll-behavior: smooth;
+    padding: 1rem;
+}
+
+.chat-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transform: rotate(180deg);
+    gap: 1rem;
+}
+.message {
+    max-width: 90%;
+    padding: 10px;
+    border-radius: 1rem;
+    direction: ltr;
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    font-size: var(--message-font-size, 1.25rem);
+
+    & svg {
+        width: 2rem;
+        height: 2rem;
+        flex-shrink: 0;
+    }
+}
+
+.message-ai {
+    align-self: end;
+    background-color: #333838;
+    border-top-left-radius: 4px;
+
+    & svg {
+        margin-right: 5px;
+    }
+}
+
+.message-user {
+    align-self: start;
+    background-color: #004949;
+    border-top-right-radius: 4px;
+    flex-direction: row-reverse;
+
+    & svg {
+        margin-left: 5px;
+    }
+}
+
+details {
+    .message-ai {
+        background: #deeaff;
+    }
+
+    .message-user {
+        background: #d1f1d6;
+    }
+}

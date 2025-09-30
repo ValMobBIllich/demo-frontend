@@ -1,0 +1,17 @@
+# app.yaml
+runtime: nodejs24
+
+instance_class: F2
+automatic_scaling:
+  max_instances: 1
+
+handlers:
+  # Serve all static files from the 'dist' directory
+  - url: /ai-show-case
+    static_files: dist/index.html
+    upload: dist/index.html
+
+  # Route all other requests to static files in the 'dist' directory
+  - url: /ai-show-case/(.*)
+    static_files: dist/\1
+    upload: dist/(.*)

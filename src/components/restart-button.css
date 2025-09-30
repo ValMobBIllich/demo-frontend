@@ -1,0 +1,18 @@
+.restartButton {
+    display: block;
+    margin: 0 auto;
+    background-color: rgba(255, 255, 255, 0.50);
+    border-radius: 50%;
+    width: 50px;
+    aspect-ratio: 1/1;
+    position: relative;
+    z-index: 2;
+    padding: 5px;
+    border: 12px solid #252929;
+    box-sizing: content-box;
+
+    svg {
+        width: 39px;
+        height: 39px;
+    }
+}
