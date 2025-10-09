@@ -48,7 +48,7 @@ export default function UserDevice() {
       <div className={styles["device-frame"]}>
         {!isDetails ? (
           <div className={styles["device-header"]}>
-            <img src="/ai-show-case/mobile/phone-top.webp" alt="Top" />
+            <img src="/mobile/phone-top.webp" alt="Top" />
             <label>Your Vehicle</label>
           </div>
         ) : (
@@ -62,7 +62,7 @@ export default function UserDevice() {
                     ${isDetails ? styles.details : ""}`}
         >
           <div className={styles.car}>
-            <img src="/ai-show-case/mobile/car.webp" alt="Car" />
+            <img src="/mobile/car.webp" alt="Car" />
             <div className={styles.number}>WOB-VW-12E</div>
           </div>
           <ControlPanel stepMessage={shopMessage} />

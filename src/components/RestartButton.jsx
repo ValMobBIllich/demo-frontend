@@ -3,10 +3,13 @@ import "./restart-button.css";
 export default function RestartButton({ className = "" }) {
   const handleClick = async () => {
     try {
-      await fetch("https://vhal-simulator-654084726329.us-central1.run.app/start-simulation", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-      }).then((res) => {
+      await fetch(
+        "https://vhal-simulator-1013306466034.europe-west3.run.app/start-simulation",
+        {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+        },
+      ).then((res) => {
         console.log("Simulation restarted:", res);
       });
     } catch (error) {
@@ -16,7 +19,11 @@ export default function RestartButton({ className = "" }) {
   };
 
   return (
-    <button onClick={handleClick} className={`restartButton ${className}`} title="Restart">
+    <button
+      onClick={handleClick}
+      className={`restartButton ${className}`}
+      title="Restart"
+    >
       <svg
         xmlns="http://www.w3.org/2000/svg"
         width="1368"

@@ -183,7 +183,7 @@
     }
 
     &.simple {
-        background-image: url("/ai-show-case/mobile/iphone-menu.webp");
+        background-image: url("/mobile/iphone-menu.webp");
         background-repeat: no-repeat;
         background-size: 100% auto;
         background-position: 50% 100%;

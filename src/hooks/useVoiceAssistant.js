@@ -48,7 +48,7 @@ export const useVoiceAssistant = ({
   const currentMessageIdRef = useRef(null);
   const sessionIdRef = useRef(Math.random().toString().substring(10));
 
-  const baseUrl = "https://ai-assistant-654084726329.us-central1.run.app"; // todo change to new url
+  const baseUrl = "https://ai-assistant-1013306466034.europe-west3.run.app"; // todo change to new url
   const sendUrl = baseUrl + "/send/" + sessionIdRef.current;
   const eventsUrl = baseUrl + "/events/" + sessionIdRef.current;
 

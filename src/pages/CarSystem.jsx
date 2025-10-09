@@ -1,5 +1,9 @@
 import { useState, useEffect, useCallback, useRef, useMemo } from "react";
-import { onDbValueChange, saveConversation, setDbValue } from "../hooks/useFirebase";
+import {
+  onDbValueChange,
+  saveConversation,
+  setDbValue,
+} from "../hooks/useFirebase";
 
 import { useVoiceAssistant } from "../hooks/useVoiceAssistant";
 
@@ -45,7 +49,10 @@ export default function CarSystem() {
   }, []);
 
   useEffect(() => {
-    const updatePickUpLocation = onDbValueChange("pickUpLocation", setPickUpLocation);
+    const updatePickUpLocation = onDbValueChange(
+      "pickUpLocation",
+      setPickUpLocation,
+    );
     return () => updatePickUpLocation();
   }, []);
 
@@ -84,7 +91,9 @@ export default function CarSystem() {
     if (message.mime_type === "text/plain" && message.data) {
       setChatMessages((prev) => {
         // Find an existing AI message that hasn't been finalized yet.
-        const currentMessage = prev.find((m) => !m.isFinal && m.source === message.source);
+        const currentMessage = prev.find(
+          (m) => !m.isFinal && m.source === message.source,
+        );
         if (currentMessage) {
           // Append to existing message
           return prev.map((m) =>
@@ -115,10 +124,16 @@ export default function CarSystem() {
 
       console.log(message);
 
-      if (message.data.conversation_status && message.data.conversation_status === "ended") {
+      if (
+        message.data.conversation_status &&
+        message.data.conversation_status === "ended"
+      ) {
         console.log("End the call!");
         stopConversation();
-      } else if (message.data.cross_sell_products && message.data.cross_sell_products.length > 0) {
+      } else if (
+        message.data.cross_sell_products &&
+        message.data.cross_sell_products.length > 0
+      ) {
         setCrossSellProducts(message.data.cross_sell_products);
       }
     }
@@ -158,7 +173,9 @@ export default function CarSystem() {
 
   return (
     <div className={styles["car-system"]}>
-      <div className={`${styles.panel} ${isTriggerEvent || callState ? styles.active : ""}`}>
+      <div
+        className={`${styles.panel} ${isTriggerEvent || callState ? styles.active : ""}`}
+      >
         <div className={styles["device-content"]}>
           <div className={styles.map}>
             <video
@@ -167,12 +184,12 @@ export default function CarSystem() {
               muted
               playsInline
               preload="metadata"
-              poster="/ai-show-case/map-black.webp"
+              poster="/map-black.webp"
               width="1280"
               height="720"
             >
-              <source src="/ai-show-case/map-720.webm" type="video/webm" />
-              <source src="/ai-show-case/map-720.mp4" type="video/mp4" />
+              <source src="/map-720.webm" type="video/webm" />
+              <source src="/map-720.mp4" type="video/mp4" />
             </video>
             <RestartButton />
           </div>
@@ -180,7 +197,11 @@ export default function CarSystem() {
             <MicButton
               className={`${styles.button} ${assistant.isSpeaking && callState ? styles.speaking : ""}`}
               connected={assistant.status === "connected"}
-              onClick={assistant.status === "disconnected" ? startConversation : stopConversation}
+              onClick={
+                assistant.status === "disconnected"
+                  ? startConversation
+                  : stopConversation
+              }
             />
           </div>
 
@@ -196,7 +217,11 @@ export default function CarSystem() {
                 style={{ marginBottom: "-50px" }}
                 className={`${styles.button} ${assistant.isSpeaking && callState ? styles.speaking : ""}`}
                 connected={assistant.status === "connected"}
-                onClick={assistant.status === "disconnected" ? startConversation : stopConversation}
+                onClick={
+                  assistant.status === "disconnected"
+                    ? startConversation
+                    : stopConversation
+                }
               />
             </div>
           ) : (
@@ -209,7 +234,7 @@ export default function CarSystem() {
         </div>
         <img
           className={styles["car-system-bg"]}
-          src="/ai-show-case/aaos-on-pixel.webp"
+          src="/aaos-on-pixel.webp"
           alt="Screen"
         />
       </div>

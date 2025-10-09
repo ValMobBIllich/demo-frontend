@@ -28,7 +28,7 @@ export default function RepairShop() {
           </div>
 
           <div className={styles["profile-card"]}>
-            <img src="/ai-show-case/id-3.webp" alt="Customer Photo" />
+            <img src="/id-3.webp" alt="Customer Photo" />
             <div className={styles["profile-details"]}>
               <h2>John Doe</h2>
               <p>Email: john.doe@example.com</p>
